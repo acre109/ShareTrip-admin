@@ -201,6 +201,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
     });
 
     var authenticationSucceeded = false;
+    var currentStep = 'contacting Supabase Auth';
 
     try {
       final authResponse = await _supabase.auth.signInWithPassword(
@@ -215,6 +216,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
       authenticationSucceeded = true;
 
       // Only accounts whose public.profiles.role is "admin" may enter.
+      currentStep = 'checking the signed-in account in public.profiles';
       final profile = await _supabase
           .from('profiles')
           .select('role')
@@ -248,6 +250,21 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
         errorMessage = error.message.isEmpty
             ? 'Unable to sign in. Check your email and password.'
             : error.message;
+      });
+    } on FormatException catch (error) {
+      if (authenticationSucceeded) {
+        try {
+          await _supabase.auth.signOut();
+        } catch (_) {
+          // Preserve the original response-parsing failure.
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        errorMessage =
+            'Supabase returned an empty or invalid JSON response while '
+            '$currentStep. Check the failed request in your browser '
+            'Network tab. (${error.message})';
       });
     } on PostgrestException catch (error) {
       if (authenticationSucceeded) {
