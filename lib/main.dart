@@ -8,8 +8,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'YOUR_SUPABASE_PROJECT_URL',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+    url: 'https://dbjxycxgosimzabtrefn.supabase.co',
+    anonKey: 'sb_publishable_30fuB_HRjGzasqwro2Dh3w_m35B3zy5',
   );
 
   runApp(const ShareTripAdminApp());
