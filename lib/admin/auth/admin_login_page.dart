@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../dashboard/admin_dashboard_page.dart';
+import '../dashboard/admin_navigation_shell.dart';
 
 const Color navy = Color(0xFF101027);
 const Color purple = Color(0xFF6935DC);
@@ -241,7 +241,7 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => const AdminDashboardPage(),
+          builder: (_) => const AdminNavigationShell(),
         ),
       );
     } on AuthException catch (error) {
